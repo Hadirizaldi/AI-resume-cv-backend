@@ -1,0 +1,25 @@
+services:
+  
+  mysql-db:
+    image: mysql:8.0
+    container_name: resume-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: resume_screener_db
+      MYSQL_USER: user_ai
+      MYSQL_PASSWORD: password_ai
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis-queue:
+    image: redis:alpine
+    container_name: resume-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+volumes:
+  mysql_data:
